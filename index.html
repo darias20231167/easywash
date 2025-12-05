@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>EasyWash - Lavado de Vehículos a Domicilio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary: #00a8e8;
+      --primary-dark: #0080b5;
+      --accent: #ffd15c;
+      --bg: #f5f7fb;
+      --text: #222831;
+      --muted: #6c757d;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.03em;
+      color: var(--primary-dark);
+    }
+
+    /* NUEVO: logo de imagen */
+    .logo-img {
+      height: 60px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      padding: 0.35rem 0.6rem;
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      background: var(--bg);
+      color: var(--primary-dark);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.1s ease, box-shadow 0.1s ease,
+        background 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      box-shadow: 0 6px 18px rgba(0, 168, 232, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary-dark);
+      border-radius: 999px;
+      border: 1px solid rgba(0, 168, 232, 0.4);
+      padding: 0.5rem 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* HERO */
+    section {
+      padding: 4rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    #inicio {
+      padding-top: 3rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(0, 168, 232, 0.08);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 3vw + 1rem, 3rem);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 span {
+      color: var(--primary-dark);
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 480px;
+      margin-bottom: 1.3rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .hero-card {
+      background: var(--white);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-tag {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--accent);
+      color: #7a4b00;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .car-illu {
+      width: 100%;
+      border-radius: 1.25rem;
+      background: radial-gradient(circle at top left, #e0f7ff, #b4e2ff);
+      aspect-ratio: 4 / 3;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .car-illu::before,
+    .car-illu::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      filter: blur(2px);
+    }
+
+    .car-illu::before {
+      width: 70%;
+      height: 32%;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+    }
+
+    .car-illu::after {
+      width: 45%;
+      height: 45%;
+      left: 50%;
+      top: 25%;
+      transform: translateX(-50%);
+    }
+
+    .car-body {
+      position: absolute;
+      inset: 25% 10% 18% 10%;
+      border-radius: 1.5rem;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      box-shadow: 0 18px 30px rgba(0, 75, 140, 0.55);
+    }
+
+    .car-window {
+      position: absolute;
+      top: 14%;
+      left: 10%;
+      right: 12%;
+      height: 38%;
+      border-radius: 1.2rem;
+      background: linear-gradient(135deg, #f8fdff, #d9efff);
+    }
+
+    .car-wheel {
+      position: absolute;
+      bottom: -10%;
+      width: 28%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: #111827;
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.45);
+    }
+
+    .car-wheel.left {
+      left: 14%;
+    }
+
+    .car-wheel.right {
+      right: 14%;
+    }
+
+    .car-wheel-inner {
+      position: absolute;
+      inset: 19%;
+      border-radius: 50%;
+      background: #e5e7eb;
+      box-shadow: inset 0 0 0 2px #9ca3af;
+    }
+
+    .hero-card-list {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-card-list li {
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-card-list li::before {
+      content: "✔";
+      font-size: 0.75rem;
+      color: var(--primary-dark);
+    }
+
+    /* GENERIC SECTION STYLES */
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 2rem;
+      max-width: 540px;
+    }
+
+    /* SOBRE NOSOTROS */
+    #sobre {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .pill-list {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .pill-list li {
+      background: var(--bg);
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      width: fit-content;
+    }
+
+    .pill-list li::before {
+      content: "•";
+      color: var(--primary-dark);
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: var(--white);
+      border-radius: 1.1rem;
+      padding: 1.1rem 1.2rem;
+      font-size: 0.9rem;
+      box-shadow: 0 14px 28px rgba(0, 120, 190, 0.45);
+    }
+
+    /* SERVICIOS */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 1.1rem;
+      padding: 1.1rem;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+    }
+
+    .price {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--bg);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .card ul {
+      list-style: none;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0.4rem 0 0.6rem;
+    }
+
+    .card ul li {
+      margin-bottom: 0.25rem;
+      display: flex;
+      gap: 0.3rem;
+    }
+
+    .card ul li::before {
+      content: "✓";
+      font-size: 0.7rem;
+      color: var(--primary);
+      margin-top: 0.1rem;
+    }
+
+    .card-footer {
+      margin-top: auto;
+    }
+
+    /* CÓMO FUNCIONA */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .step {
+      background: var(--white);
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.05);
+      font-size: 0.9rem;
+    }
+
+    .step-number {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    /* GALERÍA */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .gallery-item {
+      background: var(--white);
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .gallery-item h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .gallery-placeholder {
+      border-radius: 0.8rem;
+      background: repeating-linear-gradient(
+        135deg,
+        #e5f4ff,
+        #e5f4ff 10px,
+        #d4e7f7 10px,
+        #d4e7f7 20px
+      );
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4b5563;
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    /* TESTIMONIOS */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .testimonial {
+      background: var(--white);
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.05);
+      font-size: 0.88rem;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-right: 0.6rem;
+    }
+
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .promo {
+      background: var(--primary-dark);
+      color: var(--white);
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 12px 24px rgba(0, 90, 150, 0.5);
+      font-size: 0.9rem;
+    }
+
+    .promo:nth-child(2n) {
+      background: #0f172a;
+    }
+
+    .promo span {
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    /* RESERVAS / CONTACTO */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    form {
+      background: var(--white);
+      border-radius: 1rem;
+      padding: 1.3rem;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+      font-size: 0.9rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.55rem 0.6rem;
+      border-radius: 0.6rem;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      margin-bottom: 0.7rem;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(0, 168, 232, 0.25);
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .contact-info {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .contact-info h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .contact-info p {
+      margin-bottom: 0.4rem;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .social-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--white);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--primary-dark);
+    }
+
+    footer {
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero,
+      .about-grid,
+      .cards-3,
+      .steps,
+      .gallery,
+      .testimonials,
+      .promo-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none; /* versión simple sin menú móvil desplegable */
+      }
+
+      .nav {
+        justify-content: space-between;
+      }
+
+      header {
+        position: static;
+      }
+
+      section {
+        padding: 3rem 1rem;
+      }
+
+      .hero {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <nav class="nav">
+      <div class="logo">
+        <!-- AQUÍ SE USA EL LOGO REAL -->
+        <img src="easywash_logo.png" alt="EasyWash logo" class="logo-img">
+      </div>
+      <div class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#sobre">Sobre EasyWash</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#como-funciona">¿Cómo funciona?</a>
+        <a href="#galeria">Galería</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#promos">Promociones</a>
+        <a href="#reservas">Reservar</a>
+        <button class="btn-primary" onclick="location.href='#reservas'">
+          Reservar ahora
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- INICIO -->
+  <section id="inicio">
+    <div class="container hero">
+      <div>
+        <div class="hero-badge">
+          Lavado de vehículos a domicilio · Low Cost
+        </div>
+        <h1>
+          Limpieza fácil y rápida…
+          <span>sin salir de casa.</span>
+        </h1>
+        <p class="hero-subtitle">
+          EasyWash limpia tu vehículo donde estés, con reserva 100% digital y
+          los precios más bajos del mercado.
+        </p>
+        <div class="hero-cta">
+          <button class="btn-primary">
+            🟢 Reservar por WhatsApp
+          </button>
+          <button class="btn-outline" onclick="location.href='#servicios'">
+            Ver planes de lavado
+          </button>
+        </div>
+        <div class="hero-meta">
+          <span>⏱ Servicio rápido y a domicilio</span>
+          <span>💧 Eco-lavado con bajo consumo de agua</span>
+          <span>⭐ Clientes satisfechos y recurrentes</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-tag">Low Cost</div>
+        <div class="car-illu">
+          <div class="car-body">
+            <div class="car-window"></div>
+            <div class="car-wheel left">
+              <div class="car-wheel-inner"></div>
+            </div>
+            <div class="car-wheel right">
+              <div class="car-wheel-inner"></div>
+            </div>
+          </div>
+        </div>
+        <ul class="hero-card-list">
+          <li>Reservas desde el celular en menos de 30 segundos.</li>
+          <li>Ideal para profesionales ocupados, choferes de apps y familias.</li>
+          <li>Pagas solo por el servicio que necesitas.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE NOSOTROS -->
+  <section id="sobre">
+    <div class="container about-grid">
+      <div>
+        <h2 class="section-title">Sobre EasyWash</h2>
+        <p class="section-subtitle">
+          Nacemos como una solución moderna para las personas que no tienen
+          tiempo de ir a un car wash tradicional, pero quieren su vehículo
+          siempre limpio, al mejor precio y sin complicaciones.
+        </p>
+        <h3>¿Qué problema resolvemos?</h3>
+        <ul class="pill-list" style="margin: 0.7rem 0 1.2rem;">
+          <li>Poco tiempo para ir a un car wash.</li>
+          <li>Filas largas y pérdida de tiempo.</li>
+          <li>Precios altos en lavados tradicionales.</li>
+          <li>Dependencia del clima y disponibilidad.</li>
+        </ul>
+        <p>
+          Con EasyWash, el car wash va hacia el cliente, utilizando canales
+          digitales para agendar, confirmar y gestionar cada servicio.
+        </p>
+      </div>
+      <div>
+        <div class="highlight-box">
+          <strong>Propuesta de valor</strong>
+          <p style="margin-top: 0.4rem;">
+            “EasyWash limpia tu vehículo donde estés, por el menor precio del
+            mercado y con solo un clic.”
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="container">
+      <h2 class="section-title">Planes de lavado</h2>
+      <p class="section-subtitle">
+        Elige el paquete que mejor se adapte a tus necesidades. Todos los
+        servicios incluyen atención a domicilio con agendamiento digital.
+      </p>
+
+      <div class="cards-3">
+        <!-- PLAN BÁSICO -->
+        <div class="card">
+          <div class="chip">Recomendado para uso diario</div>
+          <h3>Plan Básico</h3>
+          <!-- Precio original (base / local) -->
+          <div class="price">RD$199</div>
+          <!-- NUEVO: precio a domicilio un poco más alto -->
+          <div class="price" style="font-size:1.05rem;">
+            RD$249 <span style="font-size:0.8rem; font-weight:400;">(a domicilio)</span>
+          </div>
+          <ul>
+            <li>Lavado exterior rápido.</li>
+            <li>Remoción de polvo y suciedad ligera.</li>
+            <li>Enjuague y secado con paño de microfibra.</li>
+          </ul>
+          <div class="card-footer">
+            <button class="btn-outline" onclick="location.href='#reservas'">
+              Elegir este plan
+            </button>
+          </div>
+        </div>
+
+        <!-- PLAN PREMIUM -->
+        <div class="card">
+          <div class="chip">Más solicitado</div>
+          <h3>Plan Premium</h3>
+          <!-- Precio original (base / local) -->
+          <div class="price">RD$299</div>
+          <!-- NUEVO: precio a domicilio un poco más alto -->
+          <div class="price" style="font-size:1.05rem;">
+            RD$349 <span style="font-size:0.8rem; font-weight:400;">(a domicilio)</span>
+          </div>
+          <ul>
+            <li>Exterior completo.</li>
+            <li>Limpieza rápida de interior (aspirado básico).</li>
+            <li>Limpieza de cristales.</li>
+          </ul>
+          <div class="card-footer">
+            <button class="btn-primary" onclick="location.href='#reservas'">
+              Elegir este plan
+            </button>
+          </div>
+        </div>
+
+        <!-- PLAN DETALLADO -->
+        <div class="card">
+          <div class="chip">Full detail</div>
+          <h3>Plan Detallado</h3>
+          <!-- Precio original (base / local) -->
+          <div class="price">RD$499</div>
+          <!-- NUEVO: precio a domicilio un poco más alto -->
+          <div class="price" style="font-size:1.05rem;">
+            RD$599 <span style="font-size:0.8rem; font-weight:400;">(a domicilio)</span>
+          </div>
+          <ul>
+            <li>Exterior e interior completo.</li>
+            <li>Detallado de tablero y paneles.</li>
+            <li>Cuidado especial de tapicería.</li>
+          </ul>
+          <div class="card-footer">
+            <button class="btn-outline" onclick="location.href='#reservas'">
+              Elegir este plan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="container">
+      <h2 class="section-title">¿Cómo funciona EasyWash?</h2>
+      <p class="section-subtitle">
+        El proceso está diseñado para ser simple, rápido y completamente
+        digital. En tres pasos tu vehículo queda limpio, sin que tengas que
+        salir de casa.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Reservas en línea</h3>
+          <p>
+            Nos escribes por WhatsApp o llenas el formulario indicando tu
+            ubicación y el tipo de lavado que necesitas.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Vamos donde estés</h3>
+          <p>
+            Asignamos al técnico más cercano y utilizamos geolocalización para
+            llegar a tu ubicación en el horario acordado.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Disfruta tu carro limpio</h3>
+          <p>
+            Realizamos el servicio y, al finalizar, tu vehículo queda listo
+            mientras tú sigues con tu día.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria">
+    <div class="container">
+      <h2 class="section-title">Antes y después</h2>
+      <p class="section-subtitle">
+        Muestra en tu presentación capturas o fotos reales de lavados realizados
+        por EasyWash para reforzar el impacto visual del servicio.
+      </p>
+
+      <div class="gallery">
+        <div class="gallery-item">
+          <h4>Antes</h4>
+          <div class="gallery-placeholder">
+            Inserta aquí una foto de un vehículo sucio (captura o imagen para
+            tu presentación).
+          </div>
+        </div>
+        <div class="gallery-item">
+          <h4>Después</h4>
+          <div class="gallery-placeholder">
+            Inserta aquí la versión limpia del mismo vehículo, mostrando el
+            resultado de EasyWash.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section id="testimonios">
+    <div class="container">
+      <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+      <p class="section-subtitle">
+        Integra testimonios ficticios o reales para reforzar la confianza y
+        mostrar la experiencia de los usuarios con el servicio.
+      </p>
+
+      <div class="testimonials">
+        <div class="testimonial">
+          <div class="testimonial-header">
+            <div class="avatar">L</div>
+            <div>
+              <strong>Luis</strong>
+              <div style="font-size: 0.8rem; color: var(--muted);">
+                Conductor de plataforma
+              </div>
+            </div>
+          </div>
+          <p>
+            “EasyWash me ahorra tiempo todos los días. Ellos van donde estoy
+            trabajando y mi carro siempre está impecable para los clientes.”
+          </p>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-header">
+            <div class="avatar">M</div>
+            <div>
+              <strong>Mariela</strong>
+              <div style="font-size: 0.8rem; color: var(--muted);">
+                Madre y profesional
+              </div>
+            </div>
+          </div>
+          <p>
+            “Con el trabajo y los niños casi nunca podía ir a un car wash. Ahora
+            reservo desde el celular y llegan directo a mi parqueo.”
+          </p>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-header">
+            <div class="avatar">J</div>
+            <div>
+              <strong>Joel</strong>
+              <div style="font-size: 0.8rem; color: var(--muted);">
+                Estudiante universitario
+              </div>
+            </div>
+          </div>
+          <p>
+            “Los precios son súper accesibles para mi presupuesto. Aprovecho las
+            promociones y siempre tengo el carro presentable.”
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMOCIONES -->
+  <section id="promos">
+    <div class="container">
+      <h2 class="section-title">Promociones y fidelización</h2>
+      <p class="section-subtitle">
+        Estas campañas están diseñadas para captar nuevos clientes y convertir
+        los usuarios en clientes recurrentes mediante descuentos y beneficios.
+      </p>
+
+      <div class="promo-grid">
+        <div class="promo">
+          <span>50% OFF</span>
+          Primer lavado con 50% de descuento para todos los clientes nuevos que
+          reserven en línea.
+        </div>
+        <div class="promo">
+          <span>Martes Easy</span>
+          Descuento especial los martes para quienes agenden su lavado desde el
+          formulario digital.
+        </div>
+        <div class="promo">
+          <span>EasyPoints</span>
+          Programa de puntos: cada lavado acumula puntos que luego se pueden
+          canjear por descuentos.
+        </div>
+        <div class="promo">
+          <span>Refiere y gana</span>
+          Por cada amigo referido que use EasyWash, recibes crédito en tu
+          próximo lavado.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVAS / CONTACTO -->
+  <section id="reservas">
+    <div class="container contact-grid">
+      <div>
+        <h2 class="section-title">Reserva tu lavado</h2>
+        <p class="section-subtitle">
+          Completa este formulario como simulación en tu proyecto o úsalo como
+          base si decides implementar la página en un futuro.
+        </p>
+        <form>
+          <label for="nombre">Nombre completo</label>
+          <input id="nombre" type="text" placeholder="Ej. Juan Pérez" />
+
+          <label for="telefono">Teléfono / WhatsApp</label>
+          <input
+            id="telefono"
+            type="tel"
+            placeholder="Ej. 809-000-0000"
+          />
+
+          <label for="sector">Sector / Zona</label>
+          <input
+            id="sector"
+            type="text"
+            placeholder="Ej. Ciudad Juan Bosch, Piantini, Naco…"
+          />
+
+          <label for="plan">Tipo de lavado</label>
+          <select id="plan">
+            <option>Selecciona un plan</option>
+            <option>Plan Básico</option>
+            <option>Plan Premium</option>
+            <option>Plan Detallado</option>
+          </select>
+
+          <label for="comentarios">Comentarios adicionales</label>
+          <textarea
+            id="comentarios"
+            placeholder="Indica horario preferido, tipo de vehículo, etc."
+          ></textarea>
+
+          <button type="button" class="btn-primary" style="margin-top: 0.3rem;">
+            Enviar solicitud (simulado)
+          </button>
+        </form>
+      </div>
+      <div class="contact-info">
+        <h3>Contacto EasyWash</h3>
+        <p>📍 Servicio a domicilio en zonas urbanas de Santo Domingo.</p>
+        <p>📲 WhatsApp: +1 (809) 000-0000</p>
+        <p>📧 Correo: info@easywash.do (ejemplo para el proyecto)</p>
+        <p>
+          ⏰ Horario: Lunes a sábado, de 8:00 a.m. a 6:00 p.m. (ajústalo según
+          tu trabajo).
+        </p>
+
+        <p style="margin-top: 0.9rem;">
+          Síguenos en redes sociales para ver más contenido de “antes y
+          después”, promociones y tips de cuidado del vehículo:
+        </p>
+
+        <div class="social-icons">
+          <div class="social-icon">IG</div>
+          <div class="social-icon">TT</div>
+          <div class="social-icon">FB</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    EasyWash · Proyecto académico de Mercadeo · Página web demostrativa
+  </footer>
+</body>
+</html>
